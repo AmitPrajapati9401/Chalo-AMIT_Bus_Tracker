@@ -1,0 +1,40 @@
+{
+  "name": "chalo-amit-transit-tracker",
+  "version": "1.6.0",
+  "description": "AI-Powered Transit Tracker for Mumbai with AR Navigation and Gamified Rewards",
+  "main": "index.tsx",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "keywords": [
+    "transit",
+    "mumbai",
+    "gemini-ai",
+    "react-19",
+    "brutalism",
+    "ar-navigation",
+    "best-bus"
+  ],
+  "author": "Amit K.",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "@google/genai": "^1.12.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/leaflet": "^1.9.12",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0"
+  }
+}

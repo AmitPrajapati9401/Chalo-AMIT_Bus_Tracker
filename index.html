@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chalo-AMIT Brutalist Transit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Modak&family=Poppins:wght@300;400;500;600;700;800;900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.12.0",
+    "webworker": "https://aistudiocdn.com/webworker@^0.8.4"
+  }
+}
+</script>
+<style>
+:root {
+  --border-radius: 0;
+  --border-width: 2px;
+  --box-shadow: none;
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-design="Neubrutalism"] {
+  --border-radius: 0;
+  --border-width: 4px;
+  --box-shadow: 5px 5px 0px 0px var(--color-foreground);
+}
+html[data-design="Flat Design"] {
+  --border-radius: 0.5rem;
+  --border-width: 1px;
+  --box-shadow: none;
+}
+html[data-design="Material 3 Expressive"] {
+  --border-radius: 1.5rem;
+  --border-width: 0px;
+  --box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+}
+html[data-design="Ghibli"] {
+  --border-radius: 0.75rem;
+  --border-width: 1px;
+  --box-shadow: 0 4px 8px -2px rgba(74, 68, 65, 0.2), 0 2px 4px -2px rgba(74, 68, 65, 0.1);
+}
+html[data-design="Glassmorphism"] {
+  --border-radius: 1.5rem;
+}
+html[data-design="Cyberpunk"] {
+  --border-radius: 0;
+  --border-width: 1px;
+  --box-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+}
+.font-jaini {
+    font-family: 'Jaini', system-ui;
+}
+.font-vt323 {
+    font-family: 'VT323', monospace;
+}
+.font-modak {
+    font-family: 'Modak', system-ui;
+}
+.text-outlined {
+    color: var(--color-primary); /* Fallback for unsupported browsers */
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: var(--color-primary);
+    -webkit-text-fill-color: transparent;
+}
+
+::placeholder {
+  color: var(--color-secondary) !important;
+  opacity: 0.8;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-background);
+  position: relative;
+  overflow: hidden; /* Prevent default browser scrollbars on body */
+}
+
+/* Global Noise Texture */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+/* HIDE ALL SCROLLBARS GLOBALLY */
+::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+    display: none;
+}
+
+* {
+    -ms-overflow-style: none !important;  /* IE and Edge */
+    scrollbar-width: none !important;  /* Firefox */
+}
+
+html[data-design="Glassmorphism"] body {
+    background-color: #0d1b2a;
+    background-image: url('https://images.unsplash.com/photo-1534349762230-e011ee821899?q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- ANIMATIONS --- */
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes bus-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes scanline-anim {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 -200px; }
+}
+
+@keyframes hud-pulse {
+  0%, 100% { border-color: var(--color-primary); opacity: 0.6; }
+  50% { border-color: var(--color-foreground); opacity: 1; }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+@keyframes route-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Animation Utility Classes */
+.animate-entry {
+  animation: slideUpFade 0.5s var(--ease-smooth) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-card-entry {
+  animation: slideUpFade 0.6s var(--ease-smooth) both;
+}
+
+.animate-pop-in {
+  animation: scaleIn 0.4s var(--ease-spring) forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-road-dash {
+  animation: dash 1.5s linear infinite;
+}
+
+.bus-animation {
+  animation: bus-bob 1s ease-in-out infinite;
+}
+
+.animate-route-flow {
+  animation: route-flow 1s linear infinite;
+}
+
+/* Stagger Delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Smooth Map Markers */
+.leaflet-marker-icon, 
+.leaflet-marker-shadow {
+  transition: transform 0.5s linear, opacity 0.3s ease;
+}
+
+/* Scanline Effect */
+.scanline-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 3px 100%;
+  z-index: 10;
+  pointer-events: none;
+  animation: scanline-anim 12s linear infinite;
+  opacity: 0.2;
+}
+html[data-design="Cyberpunk"] .scanline-container::after {
+    display: block; /* ensure it's visible */
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+  appearance: none;
+  background-color: transparent;
+  border: 2px solid var(--color-foreground);
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.custom-checkbox:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.custom-checkbox:checked::after {
+  content: '✓';
+  color: var(--color-text-on-primary);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: var(--color-background) !important;
+    color: var(--color-foreground) !important;
+    border: 2px solid var(--color-foreground);
+    box-shadow: 3px 3px 0px var(--color-foreground);
+    border-radius: 0 !important;
+}
+.leaflet-popup-content {
+    font-family: 'Poppins', sans-serif;
+    margin: 10px !important;
+}
+.leaflet-popup-close-button {
+    color: var(--color-foreground) !important;
+}
+
+/* 3D Card Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

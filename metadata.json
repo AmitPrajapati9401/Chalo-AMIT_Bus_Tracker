@@ -1,0 +1,10 @@
+{
+  "name": "Copy of Chalo-AMIT Transit Tracker",
+  "description": "A world-class, AI-powered public transit application for Mumbai. Features include live bus tracking with occupancy, AR 'Snap & Know' stop identification, 'Meter Down' fare calculator, Marathi 'Lingo Leap' learning, gamified rewards, and a holographic transit wallet.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "prompt": "Create a world-class transit app for Mumbai called Chalo-AMIT using Gemini AI for journey planning and AR navigation."
+}
