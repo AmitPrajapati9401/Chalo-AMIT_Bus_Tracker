@@ -17,31 +17,31 @@
 The heart of the experience: A high-contrast dashboard for instant transit awareness and a robust navigation architecture.
 | **Home Interface** | **Navigation System** |
 |:---:|:---:|
-| ![Home Screen](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Home%20Screen.png?raw=true)) | ![Navigation Bar](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Navigation%20Bar.png?raw=true) |
+| ![Home Screen](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Home%20Screen.png?raw=true) | ![Navigation Bar](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Navigation%20Bar.png?raw=true) |
 
 ### 2. Intelligent Routing & Comparison
 Leverage Gemini AI to find the optimal path across Mumbai's complex network and compare bus metrics in real-time.
 | **Journey Planning** | **Bus Comparison** |
 |:---:|:---:|
-| ![Journey Planner](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Journey%20Planner%20and%20Ticket.png?raw=true) | ![Bus Comparison](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Bus%20Comparison.png?raw=true) |
+| ![Journey Planner](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Journey%20Planner%20and%20Ticket.png?raw=true) | ![Bus Comparison](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Bus%20Comparison.png?raw=true) |
 
 ### 3. Urban Financials & Tools
 Manage your holographic transit passes and calculate auto/taxi fares with local surcharge logic.
 | **Digital Wallet** | **Meter Down (Fare Calc)** |
 |:---:|:---:|
-| ![Wallet](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Wallet.png?raw=true) | ![Meter Down](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Meter%20Down.png?raw=true) |
+| ![Wallet](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Wallet.png?raw=true) | ![Meter Down](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Meter%20Down.png?raw=true) |
 
 ### 4. Commuter Growth & Learning
 Turn your journey into a playground with gamified rewards and master the local tongue with Lingo Leap.
 | **Rewards Hub** | **Marathi Learning** |
 |:---:|:---:|
-| ![Rewards](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Rewards.png?raw=true) | ![Lingo Leap](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Lingo%20Leap.png?raw=true) |
+| ![Rewards](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Rewards.png?raw=true) | ![Lingo Leap](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Lingo%20Leap.png?raw=true) |
 
 ### 5. Advanced Config & Telemetry
 Deep control over your application environment and granular data analytics for bus performance.
 | **Settings Terminal** | **Bus Telemetry Data** |
 |:---:|:---:|
-| ![Settings Screen](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Settings%20Screen.png?raw=true) | ![Bus Comparison Data](https://github.com/AmitPrajapati9401/Chalo-AMIT-Bus-Tracker/blob/main/Chalo-AMIT%20Bus%20Tracker/asstes/screenshots/Bus%20Compariosn%20Data.png?raw=true) |
+| ![Settings Screen](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Settings%20Screen.png?raw=true) | ![Bus Comparison Data](https://github.com/AmitPrajapati9401/Chalo-AMIT_Bus_Tracker/blob/main/assets/screenshots/Settings%20Screen.png?raw=true) |
 
 ---
 
